@@ -72,6 +72,17 @@ async fn the_core_without_payment_packages_offers_no_method(app: Application) ->
 }
 
 #[laravel::test(app = installed)]
+async fn reports_can_name_payments_without_a_stored_title(_app: Application) -> laravel::Result<()> {
+    let core = rusty_register::support::core::load().await?;
+    assert_eq!(
+        rusty_register::payment::display_title(&core, "payglocal", None),
+        "PayGlocal"
+    );
+    assert!(!rusty_register::payment::is_offline("payglocal"));
+    Ok(())
+}
+
+#[laravel::test(app = installed)]
 async fn an_installed_plugin_is_off_and_offers_nothing(app: Application) -> laravel::Result<()> {
     let config = PayGlocalConfig::load().await?;
     assert!(!config.is_enabled());

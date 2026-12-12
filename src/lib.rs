@@ -25,6 +25,7 @@ pub mod status;
 use laravel::config::{Config, Env};
 use laravel::container::{Container, Registrar};
 use laravel::foundation::ServiceProvider;
+use rusty_register::support::core::config as core_config;
 
 pub use config::PayGlocalConfig;
 pub use status::PayGlocalPaymentStatus;
@@ -58,7 +59,19 @@ impl ServiceProvider for PayGlocalServiceProvider {
 
     /// Adds the method's settings form to the admin panel's configuration.
     async fn boot(&self, _app: &Container) -> laravel::Result<()> {
-        settings::merge_into_core(&PayGlocalConfig::current());
+        let config = PayGlocalConfig::current();
+        settings::merge_into_core(&config);
+
+        let key = "payment_methods.payglocal.title";
+        if core_config::get(key).is_none() {
+            let title = config
+                .title
+                .as_deref()
+                .map(str::trim)
+                .filter(|title| !title.is_empty())
+                .unwrap_or("PayGlocal");
+            core_config::set(key, title.into());
+        }
 
         Ok(())
     }
