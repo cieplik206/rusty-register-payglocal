@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "با کارت اعتباری یا نقدی خود از طریق PayGlocal به‌صورت امن پرداخت کنید.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "سبد خرید یافت نشد یا نامعتبر است.",
+            "order-creation-failed": "پرداخت با موفقیت انجام شد اما سفارش ایجاد نشد. لطفاً با پشتیبانی تماس بگیرید.",
+            "payment-cancelled": "پرداخت لغو شد.",
+            "payment-failed": "پرداخت ناموفق بود. لطفاً دوباره تلاش کنید.",
+            "payment-pending": "پرداخت PayGlocal شما هنوز در حال انتظار است. لطفا آن را کامل کنید یا کمی صبر کنید و دوباره بررسی کنید.",
+            "payment-success": "پرداخت با موفقیت انجام شد.",
+            "provide-credentials": "لطفاً اطلاعات معتبر PayGlocal را وارد کنید.",
+            "supported-currency-error": "ارز :currency پشتیبانی نمی‌شود. ارزهای پشتیبانی شده: :supportedCurrencies.",
+            "transaction-not-found": "هیچ تراکنش PayGlocal برای این پرداخت یافت نشد.",
+            "verification-failed": "پرداخت قابل تأیید نبود."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "پرداخت‌های برون‌مرزی را از طریق PayGlocal بپذیرید. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">برای دریافت اعتبارنامه‌های خود اینجا ثبت‌نام کنید.</a>",
+        "payglocal-merchant-id-info": "در داشبورد PayGlocal در بخش My Account موجود است.",
+        "payglocal-private-key-id-info": "شناسه کلید خصوصی شما که در داشبورد PayGlocal نمایش داده می‌شود.",
+        "payglocal-public-key": "کلید عمومی PayGlocal",
+        "payglocal-public-key-id-info": "شناسه کلید عمومی PayGlocal که در داشبورد PayGlocal نمایش داده می‌شود.",
+        "payglocal-public-key-info": "محتوای فایل PEM کلید عمومی PayGlocal را جای‌گذاری کنید. برای رمزگذاری درخواست‌ها و تأیید پاسخ‌ها استفاده می‌شود.",
+        "payglocal-sandbox-info": "ارسال پرداخت‌ها به محیط آزمایشی PayGlocal.",
+        "private-key-id": "شناسه کلید خصوصی",
+        "public-key-id": "شناسه کلید عمومی",
+        "merchant-private-key": "کلید خصوصی پذیرنده"
+    }
+}

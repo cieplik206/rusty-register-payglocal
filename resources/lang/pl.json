@@ -1,0 +1,49 @@
+{
+    "app": {
+        "description": "Zapłać bezpiecznie kartą kredytową lub debetową za pośrednictwem PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Nie znaleziono koszyka lub jest nieprawidłowy.",
+            "order-creation-failed": "Płatność powiodła się, ale nie udało się utworzyć zamówienia. Skontaktuj się z pomocą techniczną.",
+            "payment-cancelled": "Płatność została anulowana.",
+            "payment-failed": "Płatność nie powiodła się. Spróbuj ponownie.",
+            "payment-pending": "Twoja płatność PayGlocal jest nadal w toku. Proszę uzupełnij ją lub czekaj chwilę i sprawdź ponownie.",
+            "payment-success": "Płatność została zrealizowana pomyślnie.",
+            "provide-credentials": "Podaj prawidłowe dane uwierzytelniające PayGlocal.",
+            "supported-currency-error": "Waluta :currency nie jest obsługiwana. Obsługiwane waluty: :supportedCurrencies.",
+            "transaction-not-found": "Nie znaleziono transakcji PayGlocal dla tej płatności.",
+            "verification-failed": "Nie udało się zweryfikować płatności."
+        },
+        "pay": {
+            "title": "Płatność za zamówienie :order",
+            "amount": "Kwota do zapłaty",
+            "continue": "Przejdź do PayGlocal",
+            "waiting": "Czekamy, aż PayGlocal potwierdzi płatność. Strona odświeża się sama; zamówienie zostanie oznaczone jako opłacone, gdy tylko PayGlocal je potwierdzi.",
+            "check": "Sprawdź płatność",
+            "retry": "Zapłać ponownie",
+            "back-to-cart": "Wróć do koszyka",
+            "unavailable": "PayGlocal jest teraz niedostępny. Spróbuj później lub skontaktuj się ze sklepem."
+        },
+        "comment": {
+            "paid": "Opłacono przez PayGlocal, transakcja :gid.",
+            "mismatch": "PayGlocal zgłosił transakcję :gid jako pobraną, ale :reason. Zamówienie nie zostało oznaczone jako opłacone; sprawdź transakcję w panelu PayGlocal.",
+            "second-payment": "PayGlocal pobrał kolejną płatność :gid za już opłacone zamówienie; zwróć ją w panelu PayGlocal.",
+            "canceled-paid": "PayGlocal pobrał płatność :gid za anulowane zamówienie; zwróć ją w panelu PayGlocal."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Akceptuj płatności transgraniczne za pośrednictwem PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Zarejestruj się tutaj, aby uzyskać swoje dane uwierzytelniające.</a>",
+        "payglocal-merchant-id-info": "Dostępny w panelu PayGlocal w sekcji My Account.",
+        "payglocal-private-key-id-info": "Identyfikator Twojego klucza prywatnego, widoczny w panelu PayGlocal.",
+        "payglocal-public-key": "Klucz publiczny PayGlocal",
+        "payglocal-public-key-id-info": "Identyfikator klucza publicznego PayGlocal, widoczny w panelu PayGlocal.",
+        "payglocal-public-key-info": "Wklej zawartość pliku PEM klucza publicznego PayGlocal. Służy do szyfrowania żądań i weryfikowania odpowiedzi.",
+        "payglocal-sandbox-info": "Wysyłaj płatności do środowiska testowego PayGlocal.",
+        "private-key-id": "Identyfikator klucza prywatnego",
+        "public-key-id": "Identyfikator klucza publicznego",
+        "merchant-private-key": "Klucz prywatny sprzedawcy",
+        "env-override": "Ustawione przez :name w środowisku sklepu, które ma pierwszeństwo: zapisana tutaj wartość nie jest używana.",
+        "merchant-private-key-info": "Klucz prywatny sprzedawcy jest odczytywany wyłącznie z PAYGLOCAL_MERCHANT_PRIVATE_KEY lub PAYGLOCAL_MERCHANT_PRIVATE_KEY_FILE w środowisku sklepu i nigdy nie jest tu zapisywany ani wyświetlany."
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Paga de forma segura amb la teva targeta de crèdit o dèbit mitjançant PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "No s'ha trobat el carretó o no és vàlid.",
+            "order-creation-failed": "El pagament s'ha fet correctament, però no s'ha pogut crear la comanda. Contacta amb el servei d'assistència.",
+            "payment-cancelled": "S'ha cancel·lat el pagament.",
+            "payment-failed": "El pagament ha fallat. Torna-ho a provar.",
+            "payment-pending": "El vostre pagament de PayGlocal encara està pendent. Si us plau, completeu-lo o espereu un moment i comproveu de nou.",
+            "payment-success": "El pagament s'ha completat correctament.",
+            "provide-credentials": "Proporciona credencials de PayGlocal vàlides.",
+            "supported-currency-error": "La moneda :currency no és compatible. Monedes compatibles: :supportedCurrencies.",
+            "transaction-not-found": "No s'ha trobat cap transacció de PayGlocal per a aquest pagament.",
+            "verification-failed": "No s'ha pogut verificar el pagament."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Accepta pagaments transfronterers mitjançant PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Registra't aquí per obtenir les teves credencials.</a>",
+        "payglocal-merchant-id-info": "Disponible al tauler de PayGlocal a My Account.",
+        "payglocal-private-key-id-info": "ID de la teva clau privada, que es mostra al tauler de PayGlocal.",
+        "payglocal-public-key": "Clau pública de PayGlocal",
+        "payglocal-public-key-id-info": "ID de la clau pública de PayGlocal, que es mostra al tauler de PayGlocal.",
+        "payglocal-public-key-info": "Enganxa el contingut del fitxer PEM de la clau pública de PayGlocal. Serveix per xifrar les sol·licituds i verificar les respostes.",
+        "payglocal-sandbox-info": "Envia els pagaments a l'entorn de proves de PayGlocal.",
+        "private-key-id": "ID de la clau privada",
+        "public-key-id": "ID de la clau pública",
+        "merchant-private-key": "Clau privada del comerciant"
+    }
+}

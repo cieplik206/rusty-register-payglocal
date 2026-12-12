@@ -1,0 +1,23 @@
+[package]
+name = "shop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+# A minimal store: Rusty Register with this package installed, the way a store's application
+# installs it. `check.sh` copies it outside the repository and installs it there.
+[lib]
+name = "app"
+test = false
+doctest = false
+
+[[bin]]
+name = "shop"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+laravel-rust = { version = "0.3", features = ["database-postgres"] }
+rusty-register = { version = "0.1.0", git = "https://github.com/cieplik206/rusty-register.git", branch = "main" }
+rusty-register-payglocal = { path = ".." }

@@ -1,0 +1,8 @@
+/target
+/host/target
+/host/Cargo.lock
+.env
+.env.*
+!.env.example
+*.pem
+*.key

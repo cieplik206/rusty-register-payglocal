@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Bayar dengan aman menggunakan kartu kredit atau debit Anda melalui PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Keranjang tidak ditemukan atau tidak valid.",
+            "order-creation-failed": "Pembayaran berhasil tetapi pesanan tidak dapat dibuat. Silakan hubungi dukungan.",
+            "payment-cancelled": "Pembayaran dibatalkan.",
+            "payment-failed": "Pembayaran gagal. Silakan coba lagi.",
+            "payment-pending": "Pembayaran PayGlocal Anda masih tertunda. Silakan selesaikan atau tunggu sebentar dan periksa lagi.",
+            "payment-success": "Pembayaran berhasil diselesaikan.",
+            "provide-credentials": "Harap berikan kredensial PayGlocal yang valid.",
+            "supported-currency-error": "Mata uang :currency tidak didukung. Mata uang yang didukung: :supportedCurrencies.",
+            "transaction-not-found": "Tidak ada transaksi PayGlocal yang ditemukan untuk pembayaran ini.",
+            "verification-failed": "Pembayaran tidak dapat diverifikasi."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Terima pembayaran lintas negara melalui PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Daftar di sini untuk mendapatkan kredensial Anda.</a>",
+        "payglocal-merchant-id-info": "Tersedia di dasbor PayGlocal pada bagian My Account.",
+        "payglocal-private-key-id-info": "ID kunci privat Anda, ditampilkan di dasbor PayGlocal.",
+        "payglocal-public-key": "Kunci Publik PayGlocal",
+        "payglocal-public-key-id-info": "ID kunci publik PayGlocal, ditampilkan di dasbor PayGlocal.",
+        "payglocal-public-key-info": "Tempelkan isi berkas PEM kunci publik PayGlocal. Kunci ini dipakai untuk mengenkripsi permintaan dan memverifikasi respons.",
+        "payglocal-sandbox-info": "Kirim pembayaran ke lingkungan pengujian PayGlocal.",
+        "private-key-id": "ID Kunci Privat",
+        "public-key-id": "ID Kunci Publik",
+        "merchant-private-key": "Kunci Privat Merchant"
+    }
+}

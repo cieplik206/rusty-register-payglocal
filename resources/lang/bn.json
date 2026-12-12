@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "PayGlocal-এর মাধ্যমে আপনার ক্রেডিট বা ডেবিট কার্ড দিয়ে নিরাপদে অর্থ প্রদান করুন।",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "কার্ট পাওয়া যায়নি বা অবৈধ।",
+            "order-creation-failed": "পেমেন্ট সফল হয়েছে কিন্তু অর্ডার তৈরি করা যায়নি। অনুগ্রহ করে সাপোর্টের সাথে যোগাযোগ করুন।",
+            "payment-cancelled": "পেমেন্ট বাতিল করা হয়েছে।",
+            "payment-failed": "পেমেন্ট ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+            "payment-pending": "আপনার PayGlocal পেমেন্ট এখনও অপেক্ষায় রয়েছে। এটি সম্পন্ন করুন বা একটি মুহূর্ত অপেক্ষা করুন এবং আবার চেক করুন।",
+            "payment-success": "পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।",
+            "provide-credentials": "অনুগ্রহ করে বৈধ PayGlocal শংসাপত্র প্রদান করুন।",
+            "supported-currency-error": "মুদ্রা :currency সমর্থিত নয়। সমর্থিত মুদ্রাসমূহ: :supportedCurrencies.",
+            "transaction-not-found": "এই পেমেন্টের জন্য কোনো PayGlocal লেনদেন পাওয়া যায়নি।",
+            "verification-failed": "পেমেন্ট যাচাই করা যায়নি।"
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "PayGlocal-এর মাধ্যমে আন্তঃসীমান্ত পেমেন্ট গ্রহণ করুন। <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">আপনার ক্রেডেনশিয়াল পেতে এখানে সাইন আপ করুন।</a>",
+        "payglocal-merchant-id-info": "PayGlocal ড্যাশবোর্ডের My Account-এ পাওয়া যাবে।",
+        "payglocal-private-key-id-info": "আপনার প্রাইভেট কী-এর আইডি, PayGlocal ড্যাশবোর্ডে দেখানো হয়েছে।",
+        "payglocal-public-key": "PayGlocal পাবলিক কী",
+        "payglocal-public-key-id-info": "PayGlocal পাবলিক কী-এর আইডি, PayGlocal ড্যাশবোর্ডে দেখানো হয়েছে।",
+        "payglocal-public-key-info": "PayGlocal পাবলিক কী PEM ফাইলের বিষয়বস্তু পেস্ট করুন। এটি অনুরোধ এনক্রিপ্ট এবং প্রতিক্রিয়া যাচাই করতে ব্যবহৃত হয়।",
+        "payglocal-sandbox-info": "PayGlocal টেস্ট এনভায়রনমেন্টে পেমেন্ট পাঠান।",
+        "private-key-id": "প্রাইভেট কী আইডি",
+        "public-key-id": "পাবলিক কী আইডি",
+        "merchant-private-key": "মার্চেন্ট প্রাইভেট কী"
+    }
+}

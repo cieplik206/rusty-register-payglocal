@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Безопасная оплата кредитной или дебетовой картой через PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Корзина не найдена или недействительна.",
+            "order-creation-failed": "Платеж прошел успешно, но заказ не удалось создать. Обратитесь в службу поддержки.",
+            "payment-cancelled": "Платеж был отменен.",
+            "payment-failed": "Платеж не прошел. Повторите попытку.",
+            "payment-pending": "Ваш платеж PayGlocal все еще ожидает. Пожалуйста, завершите его или подождите немного и проверьте еще раз.",
+            "payment-success": "Платеж успешно завершен.",
+            "provide-credentials": "Укажите действительные учетные данные PayGlocal.",
+            "supported-currency-error": "Валюта :currency не поддерживается. Поддерживаемые валюты: :supportedCurrencies.",
+            "transaction-not-found": "Для этого платежа не найдено ни одной транзакции PayGlocal.",
+            "verification-failed": "Не удалось подтвердить платеж."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Принимайте трансграничные платежи через PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Зарегистрируйтесь здесь, чтобы получить учётные данные.</a>",
+        "payglocal-merchant-id-info": "Доступен в панели PayGlocal в разделе My Account.",
+        "payglocal-private-key-id-info": "Идентификатор вашего закрытого ключа, показанный в панели PayGlocal.",
+        "payglocal-public-key": "Открытый ключ PayGlocal",
+        "payglocal-public-key-id-info": "Идентификатор открытого ключа PayGlocal, показанный в панели PayGlocal.",
+        "payglocal-public-key-info": "Вставьте содержимое PEM-файла открытого ключа PayGlocal. Он используется для шифрования запросов и проверки ответов.",
+        "payglocal-sandbox-info": "Отправлять платежи в тестовую среду PayGlocal.",
+        "private-key-id": "Идентификатор закрытого ключа",
+        "public-key-id": "Идентификатор открытого ключа",
+        "merchant-private-key": "Закрытый ключ продавца"
+    }
+}

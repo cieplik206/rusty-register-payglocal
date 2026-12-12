@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Pay securely with your credit or debit card via PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Cart not found or invalid.",
+            "order-creation-failed": "The payment succeeded but the order could not be created. Please contact support.",
+            "payment-cancelled": "The payment was cancelled.",
+            "payment-failed": "The payment failed. Please try again.",
+            "payment-pending": "您的 PayGlocal 付款仍在处理中。 请完成或稍等一下，然后重新检查。",
+            "payment-success": "The payment completed successfully.",
+            "provide-credentials": "Please provide valid PayGlocal credentials.",
+            "supported-currency-error": "货币 :currency 不受支持。支持的货币有: :supportedCurrencies.",
+            "transaction-not-found": "No PayGlocal transaction was found for this payment.",
+            "verification-failed": "The payment could not be verified."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Accept cross border payments through PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Sign up here to get your credentials.</a>",
+        "payglocal-merchant-id-info": "Available in the PayGlocal dashboard under My Account.",
+        "payglocal-private-key-id-info": "The key ID of your private key, shown in the PayGlocal dashboard.",
+        "payglocal-public-key": "PayGlocal Public Key",
+        "payglocal-public-key-id-info": "The key ID of the PayGlocal public key, shown in the PayGlocal dashboard.",
+        "payglocal-public-key-info": "Paste the contents of the PayGlocal public key PEM file. It is used to encrypt requests and to verify responses.",
+        "payglocal-sandbox-info": "Send payments to the PayGlocal test environment.",
+        "private-key-id": "Private Key ID",
+        "public-key-id": "Public Key ID",
+        "merchant-private-key": "Merchant Private Key"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Paga in sicurezza con la tua carta di credito o di debito tramite PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Carrello non trovato o non valido.",
+            "order-creation-failed": "Il pagamento è riuscito ma non è stato possibile creare l'ordine. Contatta l'assistenza.",
+            "payment-cancelled": "Il pagamento è stato annullato.",
+            "payment-failed": "Il pagamento non è riuscito. Riprova.",
+            "payment-pending": "Il tuo pagamento PayGlocal è ancora in sospeso. Si prega di completarlo o attendere un momento e verificare di nuovo.",
+            "payment-success": "Il pagamento è stato completato con successo.",
+            "provide-credentials": "Fornisci credenziali PayGlocal valide.",
+            "supported-currency-error": "La valuta :currency non è supportata. Valute supportate: :supportedCurrencies.",
+            "transaction-not-found": "Nessuna transazione PayGlocal trovata per questo pagamento.",
+            "verification-failed": "Non è stato possibile verificare il pagamento."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Accetta pagamenti transfrontalieri tramite PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Registrati qui per ottenere le tue credenziali.</a>",
+        "payglocal-merchant-id-info": "Disponibile nella dashboard di PayGlocal in My Account.",
+        "payglocal-private-key-id-info": "L'ID della tua chiave privata, mostrato nella dashboard di PayGlocal.",
+        "payglocal-public-key": "Chiave pubblica di PayGlocal",
+        "payglocal-public-key-id-info": "L'ID della chiave pubblica di PayGlocal, mostrato nella dashboard di PayGlocal.",
+        "payglocal-public-key-info": "Incolla il contenuto del file PEM della chiave pubblica di PayGlocal. Serve a cifrare le richieste e a verificare le risposte.",
+        "payglocal-sandbox-info": "Invia i pagamenti all'ambiente di test di PayGlocal.",
+        "private-key-id": "ID della chiave privata",
+        "public-key-id": "ID della chiave pubblica",
+        "merchant-private-key": "Chiave privata dell'esercente"
+    }
+}

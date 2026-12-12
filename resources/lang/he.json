@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "שלמו בבטחה באמצעות כרטיס האשראי או החיוב שלכם דרך PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "העגלה לא נמצאה או אינה תקינה.",
+            "order-creation-failed": "התשלום הצליח אך לא ניתן היה ליצור את ההזמנה. אנא פנו לתמיכה.",
+            "payment-cancelled": "התשלום בוטל.",
+            "payment-failed": "התשלום נכשל. אנא נסו שוב.",
+            "payment-pending": "התשלום שלך ב-PayGlocal עדיין ממתין. אנא השלימו אותו או המתינו רגע ובדקו שוב.",
+            "payment-success": "התשלום הושלם בהצלחה.",
+            "provide-credentials": "אנא ספקו פרטי התחברות תקינים של PayGlocal.",
+            "supported-currency-error": "המטבע :currency אינו נתמך. מטבעות נתמכים: :supportedCurrencies.",
+            "transaction-not-found": "לא נמצאה עסקת PayGlocal עבור תשלום זה.",
+            "verification-failed": "לא ניתן היה לאמת את התשלום."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "קבלו תשלומים בין-לאומיים באמצעות PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">הירשמו כאן כדי לקבל את פרטי ההזדהות שלכם.</a>",
+        "payglocal-merchant-id-info": "זמין בלוח הבקרה של PayGlocal תחת My Account.",
+        "payglocal-private-key-id-info": "מזהה המפתח הפרטי שלכם, כפי שמוצג בלוח הבקרה של PayGlocal.",
+        "payglocal-public-key": "מפתח ציבורי של PayGlocal",
+        "payglocal-public-key-id-info": "מזהה המפתח הציבורי של PayGlocal, כפי שמוצג בלוח הבקרה של PayGlocal.",
+        "payglocal-public-key-info": "הדביקו את תוכן קובץ ה-PEM של המפתח הציבורי של PayGlocal. הוא משמש להצפנת הבקשות ולאימות התגובות.",
+        "payglocal-sandbox-info": "שליחת תשלומים לסביבת הבדיקות של PayGlocal.",
+        "private-key-id": "מזהה המפתח הפרטי",
+        "public-key-id": "מזהה המפתח הציבורי",
+        "merchant-private-key": "מפתח פרטי של הסוחר"
+    }
+}

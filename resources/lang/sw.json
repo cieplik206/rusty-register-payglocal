@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Lipa kwa usalama kwa kutumia kadi yako ya mkopo au kadi ya benki kupitia PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Kikapu hakikupatikana au si sahihi.",
+            "order-creation-failed": "Malipo yamefaulu lakini oda haikuweza kuumbwa. Tafadhali wasiliana na usaidizi.",
+            "payment-cancelled": "Malipo yameghairiwa.",
+            "payment-failed": "Malipo yamefeli. Tafadhali jaribu tena.",
+            "payment-pending": "Malipo yako ya PayGlocal bado yanasubiri. Tafadhali yakamilishe au subiri kidogo kisha angalia tena.",
+            "payment-success": "Malipo yamekamilika kwa mafanikio.",
+            "provide-credentials": "Tafadhali toa vitambulisho halali vya PayGlocal.",
+            "supported-currency-error": "Sarafu :currency haiwezi kukubaliwa. Sarafu zinazokubaliwa: :supportedCurrencies.",
+            "transaction-not-found": "Hakuna muamala wa PayGlocal uliopatikana kwa malipo haya.",
+            "verification-failed": "Malipo hayakuweza kuthibitishwa."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Kubali malipo ya mipaka ya kimataifa kupitia PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Jiandikishe hapa kupata vitambulisho vyako.</a>",
+        "payglocal-merchant-id-info": "Inapatikana kwenye dashibodi ya PayGlocal chini ya Akaunti Yangu.",
+        "payglocal-private-key-id-info": "Kitambulisho cha ufunguo wa ufunguo wako wa faragha, kinachoonyeshwa kwenye dashibodi ya PayGlocal.",
+        "payglocal-public-key": "Ufunguo wa Umma wa PayGlocal",
+        "payglocal-public-key-id-info": "Kitambulisho cha ufunguo wa ufunguo wa umma wa PayGlocal, kinachoonyeshwa kwenye dashibodi ya PayGlocal.",
+        "payglocal-public-key-info": "Bandika maudhui ya faili la PEM la ufunguo wa umma wa PayGlocal. Hutumika kusimbua maombi na kuthibitisha majibu.",
+        "payglocal-sandbox-info": "Tuma malipo kwenye mazingira ya majaribio ya PayGlocal.",
+        "private-key-id": "Kitambulisho cha Ufunguo wa Faragha",
+        "public-key-id": "Kitambulisho cha Ufunguo wa Umma",
+        "merchant-private-key": "Ufunguo wa Faragha wa Mfanyabiashara"
+    }
+}

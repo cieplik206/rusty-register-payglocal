@@ -1,0 +1,31 @@
+{
+    "app": {
+        "description": "Betaal veilig met uw creditcard of betaalkaart via PayGlocal.",
+        "title": "PayGlocal",
+        "response": {
+            "cart-not-found": "Winkelwagen niet gevonden of ongeldig.",
+            "order-creation-failed": "De betaling is gelukt, maar de bestelling kon niet worden aangemaakt. Neem contact op met de klantenservice.",
+            "payment-cancelled": "De betaling is geannuleerd.",
+            "payment-failed": "De betaling is mislukt. Probeer het opnieuw.",
+            "payment-pending": "Uw PayGlocal-betaling is nog in behandeling. Voltooi deze alstublieft of wacht een moment en controleer opnieuw.",
+            "payment-success": "De betaling is voltooid.",
+            "provide-credentials": "Geef geldige PayGlocal-inloggegevens op.",
+            "supported-currency-error": "Valuta :currency wordt niet ondersteund. Ondersteunde valuta's: :supportedCurrencies.",
+            "transaction-not-found": "Er is geen PayGlocal-transactie gevonden voor deze betaling.",
+            "verification-failed": "De betaling kon niet worden geverifieerd."
+        }
+    },
+    "admin": {
+        "payglocal": "PayGlocal",
+        "payglocal-info": "Accepteer grensoverschrijdende betalingen via PayGlocal. <a href=\"https://dashboard.payglocal.in/app/mca/h8271x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 underline hover:text-blue-700\">Meld je hier aan om je inloggegevens te ontvangen.</a>",
+        "payglocal-merchant-id-info": "Beschikbaar in het PayGlocal-dashboard onder My Account.",
+        "payglocal-private-key-id-info": "De ID van uw privésleutel, zoals weergegeven in het PayGlocal-dashboard.",
+        "payglocal-public-key": "Openbare sleutel van PayGlocal",
+        "payglocal-public-key-id-info": "De ID van de openbare PayGlocal-sleutel, zoals weergegeven in het PayGlocal-dashboard.",
+        "payglocal-public-key-info": "Plak de inhoud van het PEM-bestand van de openbare PayGlocal-sleutel. Deze wordt gebruikt om verzoeken te versleutelen en antwoorden te verifiëren.",
+        "payglocal-sandbox-info": "Betalingen naar de testomgeving van PayGlocal sturen.",
+        "private-key-id": "ID van de privésleutel",
+        "public-key-id": "ID van de openbare sleutel",
+        "merchant-private-key": "Privésleutel van de merchant"
+    }
+}
