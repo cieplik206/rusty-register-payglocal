@@ -1,8 +1,7 @@
-//! The original package's URLs. While the core still registers `/payglocal/callback`,
-//! `/payglocal/success` and `/payglocal/webhook` itself, the plugin leaves them to it (registering
-//! them twice would stop the application from starting); once the core no longer does, the plugin
-//! serves them, so a PayGlocal dashboard pointing at the old webhook URL and a shopper coming back
-//! from a checkout started before the upgrade still arrive.
+//! The original package's URLs. The core no longer registers `/payglocal/callback`,
+//! `/payglocal/success` and `/payglocal/webhook` itself, so the plugin serves them: a PayGlocal
+//! dashboard pointing at the old webhook URL and a shopper coming back from a checkout started
+//! before the upgrade still arrive, and an order the original package placed is recognised.
 
 use laravel::model::update;
 use laravel::testing::prelude::*;
@@ -11,25 +10,18 @@ use rusty_register_payglocal::{PayGlocalConfig, core_serves_legacy_routes, legac
 use serde_json::json;
 
 use crate::checkout::assert_settled;
+use crate::other_method;
 use crate::pay_glocal::{self, PayGlocal};
-use crate::support::{Shopper, enabled, order_with, path_of, post_webhook, product};
+use crate::support::{Shopper, beside_another_method, enabled, order_with, path_of, post_webhook, product};
 
 #[laravel::test(app = enabled)]
-async fn the_original_urls_are_served_by_whoever_owns_them(app: Application) -> laravel::Result<()> {
-    let serves = legacy_routes(&PayGlocalConfig::current());
-    assert_eq!(serves, !core_serves_legacy_routes());
-    println!(
-        "LEGACY mode={}",
-        if serves { "served-by-plugin" } else { "served-by-core" }
+async fn the_original_urls_are_served_by_the_plugin(app: Application) -> laravel::Result<()> {
+    assert!(
+        !core_serves_legacy_routes(),
+        "the core no longer names the original package's routes"
     );
-
-    if !serves {
-        // The core of this revision still answers these URLs with its own handlers; the plugin's
-        // own routes work beside them.
-        let (_pay_glocal, _http) = PayGlocal::install();
-        app.get("/payglocal/pay/unknown").await.assert_status(404);
-        return Ok(());
-    }
+    assert!(legacy_routes(&PayGlocalConfig::current()), "so the plugin serves them");
+    println!("LEGACY mode=served-by-plugin");
 
     let (pay_glocal, _http) = PayGlocal::install();
     let product = product(&app, "75.25").await?;
@@ -69,15 +61,21 @@ async fn the_original_urls_are_served_by_whoever_owns_them(app: Application) -> 
     Ok(())
 }
 
-#[laravel::test(app = enabled)]
+fn with_another_method() -> Application {
+    beside_another_method(&[])
+}
+
+#[laravel::test(app = with_another_method)]
 async fn an_order_the_original_package_created_is_recognised_by_its_webhook(app: Application) -> laravel::Result<()> {
     let (pay_glocal, _http) = PayGlocal::install();
     let product = product(&app, "10.00").await?;
 
-    // An order of the original package: placed when it was paid, its cart in the reference.
+    // An order of the original package: placed when it was paid, its cart in the reference, and
+    // no payment of this plugin. Checkout places it with the tests' other method, and its payment
+    // is then recorded as the original package recorded it.
     let shopper = Shopper::new(&app);
     shopper.prepare(&product, false).await?;
-    shopper.choose("cashondelivery").await.assert_ok();
+    shopper.choose(other_method::CODE).await.assert_ok();
     shopper.place_order().await?;
     let order = rusty_register::models::sales::Order::query()
         .order_by(rusty_register::models::sales::Order::id.desc())

@@ -1,32 +1,74 @@
 //! When checkout offers PayGlocal: off when installed, never without usable keys or for a store
-//! currency it does not accept, and only then accepted as the cart's payment.
+//! currency it does not accept, and only then accepted as the cart's payment. The core ships no
+//! method of its own, so without PayGlocal checkout offers nothing, refuses any method and places
+//! no order; another package's method (the tests' own) is listed and paid beside it.
 
+use laravel::Application;
 use laravel::testing::prelude::*;
 use rusty_register::payment::gateways;
 use rusty_register_payglocal::{CODE, PayGlocalConfig};
 
-use crate::support::{Shopper, disabled, enabled, installed, other_currency, product, unusable_keys, without_keys};
+use crate::other_method;
+use crate::support::{
+    Shopper, beside_another_method, core_only, disabled, enabled, installed, other_currency, payglocal_envs, product,
+    unusable_keys, without_keys,
+};
 
+/// The code of a method of a package that is not installed (the original store's cash on
+/// delivery, now a plugin of its own).
+const FOREIGN: &str = "cashondelivery";
+
+/// Checkout lists no method, refuses PayGlocal and a method no package registered, and places no
+/// order for the cart.
 async fn offers_nothing(app: &Application) -> laravel::Result<()> {
     let product = product(app, "25.00").await?;
     let shopper = Shopper::new(app);
 
     let listed = shopper.prepare(&product, false).await?;
-    assert!(!listed.contains(&CODE.to_owned()), "{listed:?}");
-    assert!(
-        listed.contains(&"cashondelivery".to_owned()),
-        "the core's methods stay: {listed:?}"
-    );
+    assert!(listed.is_empty(), "no installed package offers a method: {listed:?}");
 
-    shopper.choose(CODE).await.assert_status(403);
-
-    // The shopper can still buy with another method.
-    shopper.choose("cashondelivery").await.assert_ok();
-    let next = shopper.place_order().await?;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
+    refuses_without_an_order(app, &shopper, &[CODE, FOREIGN]).await?;
     app.assert_database_count("payglocal_payments", 0).await;
+    app.assert_database_count("payglocal_attempts", 0).await;
 
     Ok(())
+}
+
+/// Each of `methods` is refused as the cart's payment, and submitting the cart places no order.
+async fn refuses_without_an_order(app: &Application, shopper: &Shopper<'_>, methods: &[&str]) -> laravel::Result<()> {
+    for method in methods {
+        let chosen = shopper.choose(method).await;
+        chosen.assert_status(403);
+        assert!(
+            chosen.json()["redirect_url"]
+                .as_str()
+                .is_some_and(|url| url.contains("/checkout/cart")),
+            "{method}: back to the cart"
+        );
+    }
+    app.assert_database_count("cart_payment", 0).await;
+
+    let submitted = shopper.submit_order().await;
+    submitted.assert_status(500);
+    assert!(submitted.json()["redirect_url"].is_null(), "no payment page");
+    app.assert_database_count("orders", 0).await;
+    app.assert_database_count("order_payment", 0).await;
+
+    Ok(())
+}
+
+#[laravel::test(app = core_only)]
+async fn the_core_without_payment_packages_offers_no_method(app: Application) -> laravel::Result<()> {
+    assert!(gateways::all().is_empty(), "the core registers no method of its own");
+    assert!(gateways::find(CODE).is_none());
+
+    let product = product(&app, "25.00").await?;
+    let shopper = Shopper::new(&app);
+
+    let listed = shopper.prepare(&product, false).await?;
+    assert!(listed.is_empty(), "{listed:?}");
+
+    refuses_without_an_order(&app, &shopper, &[CODE, FOREIGN]).await
 }
 
 #[laravel::test(app = installed)]
@@ -149,6 +191,119 @@ async fn the_sandbox_is_payglocal_uat_and_currencies_ignore_case(_app: Applicati
         "the settings never print the keys: {debug}"
     );
     assert!(!debug.contains("test_merchant"), "{debug}");
+
+    Ok(())
+}
+
+fn disabled_beside_another_method() -> Application {
+    beside_another_method(&[("PAYGLOCAL_ENABLED", "false")])
+}
+
+#[laravel::test(app = disabled_beside_another_method)]
+async fn a_disabled_plugin_leaves_the_other_methods_alone(app: Application) -> laravel::Result<()> {
+    let product = product(&app, "25.00").await?;
+    let shopper = Shopper::new(&app);
+
+    let listed = shopper.prepare(&product, false).await?;
+    assert_eq!(listed, [other_method::CODE], "only the other package's method");
+
+    shopper.choose(CODE).await.assert_status(403);
+    shopper.choose(FOREIGN).await.assert_status(403);
+    app.assert_database_count("cart_payment", 0).await;
+
+    // The shopper buys with the other method; PayGlocal records nothing.
+    shopper.choose(other_method::CODE).await.assert_ok();
+    let next = shopper.place_order().await?;
+    assert!(next.contains("/checkout/onepage/success"), "{next}");
+    app.assert_database_count("orders", 1).await;
+    app.assert_database_count("payglocal_payments", 0).await;
+    app.assert_database_count("payglocal_attempts", 0).await;
+
+    Ok(())
+}
+
+fn enabled_beside_another_method() -> Application {
+    beside_another_method(&[])
+}
+
+#[laravel::test(app = enabled_beside_another_method)]
+async fn an_enabled_plugin_is_listed_beside_another_method_and_each_pays_its_own(
+    app: Application,
+) -> laravel::Result<()> {
+    let product = product(&app, "25.00").await?;
+    let shopper = Shopper::new(&app);
+
+    let mut listed = shopper.prepare(&product, false).await?;
+    listed.sort();
+    assert_eq!(listed, [CODE, other_method::CODE], "each listed once");
+
+    // Choosing PayGlocal first, then the other method: the cart pays with the last one chosen.
+    shopper.choose(CODE).await.assert_ok();
+    shopper.choose(other_method::CODE).await.assert_ok();
+    let next = shopper.place_order().await?;
+    assert!(next.contains("/checkout/onepage/success"), "{next}");
+
+    let order = rusty_register::models::sales::Order::query()
+        .first()
+        .await?
+        .expect("the order");
+    let payment = rusty_register::models::sales::OrderPayment::query()
+        .filter(rusty_register::models::sales::OrderPayment::order_id.eq(order.id))
+        .first()
+        .await?
+        .expect("its payment");
+    assert_eq!(payment.method, other_method::CODE);
+    app.assert_database_count("orders", 1).await;
+    app.assert_database_count("payglocal_payments", 0).await;
+    app.assert_database_count("payglocal_attempts", 0).await;
+
+    Ok(())
+}
+
+/// The plugin's keys in the environment, its switch left to the panel.
+fn switched_in_the_panel() -> Application {
+    let envs: Vec<(String, String)> = payglocal_envs(&[])
+        .into_iter()
+        .filter(|(name, _)| name != "PAYGLOCAL_ENABLED")
+        .collect();
+
+    rusty_register::testing::configure()
+        .with_providers(|providers| {
+            providers.add(rusty_register_payglocal::PayGlocalServiceProvider);
+        })
+        .with_envs(envs)
+        .create()
+}
+
+#[laravel::test(app = switched_in_the_panel)]
+async fn a_method_switched_off_after_it_was_chosen_places_no_order(app: Application) -> laravel::Result<()> {
+    use laravel::model::{create, update};
+    use rusty_register::models::core::CoreConfig;
+
+    let mut switch = create!(CoreConfig {
+        code: "sales.payment_methods.payglocal.active".to_owned(),
+        value: "1".to_owned(),
+        channel_code: Some("default".to_owned()),
+        locale_code: None,
+    })
+    .await?;
+
+    let product = product(&app, "25.00").await?;
+    let shopper = Shopper::new(&app);
+    let listed = shopper.prepare(&product, false).await?;
+    assert_eq!(listed, [CODE]);
+    shopper.choose(CODE).await.assert_ok();
+    app.assert_database_count("cart_payment", 1).await;
+
+    // Switched off in the panel before the shopper places the order.
+    update!(switch { value: "0".to_owned() }).await?;
+    assert!(!PayGlocalConfig::load().await?.is_enabled());
+
+    let submitted = shopper.submit_order().await;
+    submitted.assert_status(500);
+    app.assert_database_count("orders", 0).await;
+    app.assert_database_count("payglocal_payments", 0).await;
+    app.assert_database_count("payglocal_attempts", 0).await;
 
     Ok(())
 }

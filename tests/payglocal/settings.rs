@@ -12,10 +12,11 @@ use rusty_register::models::user::Admin;
 use rusty_register::support::core::config;
 use rusty_register_payglocal::config::CredentialsError;
 use rusty_register_payglocal::settings::{self, KEY};
-use rusty_register_payglocal::{CODE, PayGlocalConfig, core_serves_legacy_routes};
+use rusty_register_payglocal::{CODE, PayGlocalConfig};
 use serde_json::{Value, json};
 
 use crate::keys;
+use crate::other_method::{self, OtherMethodServiceProvider};
 use crate::support::{Shopper, product, storefront};
 
 const FORM: &str = "/admin/configuration/sales/payment_methods";
@@ -83,11 +84,10 @@ async fn rows(name: &str) -> laravel::Result<Vec<CoreConfig>> {
         .await
 }
 
-/// What checkout lists as the plugin's method for the shopper's cart. A core that still ships
-/// the built-in method lists it too once the panel's switch (which both share) is on; on a core
-/// without it, the plugin's is the only `payglocal`.
+/// What checkout lists under the plugin's code for the shopper's cart: the registry is the only
+/// source of methods, so this is the plugin's own listing or nothing.
 async fn listed(shopper: &Shopper<'_>) -> Vec<Value> {
-    let all: Vec<Value> = shopper
+    shopper
         .post_json(
             "/api/checkout/onepage/shipping-methods",
             json!({ "shipping_method": "free_free" }),
@@ -99,26 +99,24 @@ async fn listed(shopper: &Shopper<'_>) -> Vec<Value> {
         .unwrap_or_default()
         .into_iter()
         .filter(|method| method["method"] == CODE)
-        .collect();
-    let ours: Vec<Value> = all
-        .iter()
-        .filter(|method| {
-            method["image"]
-                .as_str()
-                .is_some_and(|image| image.contains("/vendor/payglocal/"))
-                || method["image"]
-                    .as_str()
-                    .is_some_and(|image| image.contains("/storage/"))
-        })
-        .cloned()
-        .collect();
-    if !core_serves_legacy_routes() {
-        assert_eq!(all.len(), ours.len(), "only the plugin lists payglocal: {all:?}");
-    }
-    ours
+        .collect()
 }
 
-#[laravel::test(app = private_key_only)]
+/// [`private_key_only`], beside another package that adds its own section.
+fn private_key_only_beside_another_method() -> Application {
+    rusty_register::testing::configure()
+        .with_providers(|providers| {
+            providers.add(rusty_register_payglocal::PayGlocalServiceProvider);
+            providers.add(OtherMethodServiceProvider);
+        })
+        .with_envs([(
+            "PAYGLOCAL_MERCHANT_PRIVATE_KEY".to_owned(),
+            keys::merchant().private.clone(),
+        )])
+        .create()
+}
+
+#[laravel::test(app = private_key_only_beside_another_method)]
 async fn the_section_is_added_once_beside_the_others(_app: Application) -> laravel::Result<()> {
     let items = config::get("core")
         .and_then(Value::as_array)
@@ -131,12 +129,14 @@ async fn the_section_is_added_once_beside_the_others(_app: Application) -> larav
         1,
         "one PayGlocal section"
     );
-    for other in [
-        "sales.payment_methods.cashondelivery",
-        "sales.payment_methods.moneytransfer",
-    ] {
+    // The core's own parent group and another package's section are kept, each once.
+    for other in ["sales.payment_methods", other_method::KEY] {
         assert_eq!(keys.iter().filter(|key| **key == other).count(), 1, "{other} is kept");
     }
+    assert!(
+        config::field(&format!("{}.title", other_method::KEY)).is_some(),
+        "the other package's fields stay indexed"
+    );
 
     // Booting it again changes nothing.
     settings::merge_into_core(&PayGlocalConfig::current());

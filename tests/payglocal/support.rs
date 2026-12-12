@@ -1,14 +1,13 @@
-//! The storefront the tests shop in: the core and this plugin only, a simple product created
-//! through the admin catalog, and a guest who checks out through the storefront's API.
+//! The storefront the tests shop in: the core and this plugin (with, where a test needs another
+//! payment method, the tests' own [`crate::other_method`]), a simple product created through the
+//! admin catalog, and a guest who checks out through the storefront's API.
 
 use std::sync::Mutex;
 
 use laravel::Application;
-use laravel::model::create;
 use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 use rusty_register::http::auth;
-use rusty_register::models::core::CoreConfig;
 use rusty_register::models::product::Product;
 use rusty_register::models::sales::{Invoice, Order, OrderTransaction};
 use rusty_register::models::user::Admin;
@@ -18,6 +17,7 @@ use rusty_register_payglocal::models::{PayGlocalAttempt, PayGlocalEvent, PayGloc
 use serde_json::{Value, json};
 
 use crate::keys;
+use crate::other_method::OtherMethodServiceProvider;
 
 /// The settings of a storefront paying through the simulated PayGlocal, with `envs` over them.
 pub fn payglocal_envs(envs: &[(&str, &str)]) -> Vec<(String, String)> {
@@ -50,6 +50,22 @@ pub fn storefront(envs: &[(&str, &str)]) -> Application {
         })
         .with_envs(payglocal_envs(envs))
         .create()
+}
+
+/// The plugin with `envs` over its settings, beside another package's method.
+pub fn beside_another_method(envs: &[(&str, &str)]) -> Application {
+    rusty_register::testing::configure()
+        .with_providers(|providers| {
+            providers.add(PayGlocalServiceProvider);
+            providers.add(OtherMethodServiceProvider);
+        })
+        .with_envs(payglocal_envs(envs))
+        .create()
+}
+
+/// The core alone: no payment package installed.
+pub fn core_only() -> Application {
+    rusty_register::testing::configure().create()
 }
 
 /// Enabled, with generated keys.
@@ -92,26 +108,9 @@ pub fn other_currency() -> Application {
     storefront(&[("PAYGLOCAL_ACCEPTED_CURRENCIES", "INR")])
 }
 
-/// The core of the pinned revision may still ship its own built-in PayGlocal method, active by
-/// default; it is switched off so that only the plugin's method can be listed. Nothing happens
-/// on a core without it.
-pub async fn without_builtin_method() -> laravel::Result<()> {
-    create!(CoreConfig {
-        code: "sales.payment_methods.payglocal.active".to_owned(),
-        value: "0".to_owned(),
-        channel_code: Some("default".to_owned()),
-        locale_code: None,
-    })
-    .await?;
-
-    Ok(())
-}
-
 /// A simple product, created and filled in by an admin through the catalog's endpoints, with
 /// stock in the default inventory source.
 pub async fn product(app: &Application, price: &str) -> laravel::Result<Product> {
-    without_builtin_method().await?;
-
     let admin = Admin::factory().create().await?;
     let session = json!({ auth::admin::SESSION_KEY: admin.id });
     let sku = format!("payglocal-test-{}", laravel::str::uuid().simple());
@@ -261,6 +260,12 @@ impl<'a> Shopper<'a> {
     pub async fn choose(&self, method: &str) -> TestResponse {
         let url = routes::url("shop.checkout.onepage.payment_methods.store", vec![]).unwrap();
         self.post_json(&url, json!({ "payment": { "method": method } })).await
+    }
+
+    /// Submits the order, whatever checkout answers.
+    pub async fn submit_order(&self) -> TestResponse {
+        let url = routes::url("shop.checkout.onepage.orders.store", vec![]).unwrap();
+        self.post_json(&url, json!({})).await
     }
 
     /// Places the order; returns where checkout sends the shopper.

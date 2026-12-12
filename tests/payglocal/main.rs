@@ -3,6 +3,7 @@
 //! in the repository.
 
 mod keys;
+mod other_method;
 mod pay_glocal;
 mod support;
 
